@@ -1,0 +1,30 @@
+/* Global Reset + Base Typography */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", "Poppins", sans-serif;
+  background-color: #f7f8fa;
+  color: #222;
+  min-height: 100vh;
+}
+
+/* Button base styling - can be reused everywhere */
+button {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+h1, h2, h3, h4, h5 {
+  color: #242a38;
+}
+
+/* Container utility */
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
