@@ -19,7 +19,7 @@ AI-powered recruitment platform that conducts structured video interviews, evalu
 ### Backend
 cd backend
 pip install -r requirements.txt
-set FEATHERLESS_API_KEY=your_key_here
+set FEATHERLESS_API_KEY=rc_809c2652b0a9fb75080e091278514a7567042f544e07317c87152f9d5599862d
 python app.py
 
 ### Frontend
@@ -30,4 +30,4 @@ npm run dev
 ## Environment Variables
 | Variable | Description |
 |---|---|
-| `FEATHERLESS_API_KEY` | Your Featherless AI API key |
+| `FEATHERLESS_API_KEY` |rc_809c2652b0a9fb75080e091278514a7567042f544e07317c87152f9d5599862d |

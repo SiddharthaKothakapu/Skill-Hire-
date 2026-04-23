@@ -1,7 +1,7 @@
 import requests
 import os
 
-API_KEY = os.environ.get("FEATHERLESS_API_KEY", "your_key_here")
+API_KEY = os.environ.get("FEATHERLESS_API_KEY", "rc_809c2652b0a9fb75080e091278514a7567042f544e07317c87152f9d5599862d")
 URL = "https://api.featherless.ai/v1/chat/completions"
 
 def ask_ai(prompt):
