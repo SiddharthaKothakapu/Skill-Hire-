@@ -234,3 +234,126 @@
   .hr-card-right { width: 100%; justify-content: space-between; }
   .hr-stats-row { flex-direction: column; }
 }
+/* View toggle */
+.hr-view-toggle { display: flex; border: 1.5px solid #e0e0e0; border-radius: 8px; overflow: hidden; }
+.hr-view-btn {
+  padding: 8px 16px; font-size: 0.85rem; font-weight: 500;
+  background: white; border: none; cursor: pointer; color: #888;
+  transition: all 0.15s;
+}
+.hr-view-btn.active { background: #111; color: white; }
+
+/* Add job button */
+.hr-add-job-btn {
+  padding: 9px 18px; border-radius: 8px;
+  background: #5a4fff; color: white; border: none;
+  font-size: 0.88rem; font-weight: 600; cursor: pointer;
+  transition: background 0.2s;
+}
+.hr-add-job-btn:hover { background: #4338ca; }
+
+/* Status change row */
+.hr-status-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 0 4px; flex-wrap: wrap;
+}
+.hr-status-label { font-size: 0.82rem; color: #888; font-weight: 500; }
+.hr-status-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.hr-status-btn {
+  padding: 8px 18px; border-radius: 8px; font-size: 0.83rem;
+  font-weight: 600; cursor: pointer; border: 1.5px solid transparent;
+  transition: all 0.15s; opacity: 0.7;
+}
+.hr-status-btn:disabled { cursor: not-allowed; }
+.hr-status-btn.active { opacity: 1; cursor: default; }
+
+.btn-accept { background: #f0fdf4; color: #16a34a; border-color: #86efac; }
+.btn-accept.active, .btn-accept:hover:not(:disabled) { background: #16a34a; color: white; border-color: #16a34a; opacity: 1; }
+
+.btn-pending { background: #fefce8; color: #ca8a04; border-color: #fde047; }
+.btn-pending.active, .btn-pending:hover:not(:disabled) { background: #ca8a04; color: white; border-color: #ca8a04; opacity: 1; }
+
+.btn-reject { background: #fff5f5; color: #dc2626; border-color: #fca5a5; }
+.btn-reject.active, .btn-reject:hover:not(:disabled) { background: #dc2626; color: white; border-color: #dc2626; opacity: 1; }
+
+.hr-updating { font-size: 0.78rem; color: #aaa; }
+
+/* Jobs grid */
+.hr-jobs-section { margin-top: 8px; }
+.hr-jobs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+
+.hr-job-card {
+  background: white; border-radius: 14px;
+  border: 1.5px solid #e8e8e8; padding: 20px;
+  transition: box-shadow 0.2s;
+}
+.hr-job-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+.hr-job-inactive { opacity: 0.55; }
+
+.hr-job-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+.hr-job-top h3 { font-size: 1rem; font-weight: 600; margin: 0 0 4px; }
+.hr-job-dept { font-size: 0.78rem; color: #5a4fff; font-weight: 500; }
+
+.hr-job-status { font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+.status-active { color: #16a34a; }
+.status-inactive { color: #aaa; }
+
+.hr-job-desc { font-size: 0.83rem; color: #666; line-height: 1.55; margin-bottom: 12px; }
+
+.hr-job-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.hr-job-chip {
+  padding: 3px 10px; border-radius: 100px;
+  background: #f5f5f5; font-size: 0.75rem; color: #555;
+}
+.hr-job-tag { background: #f0eeff; color: #5a4fff; }
+
+.hr-job-actions { display: flex; gap: 8px; }
+.hr-job-btn {
+  padding: 6px 14px; border-radius: 7px; font-size: 0.78rem;
+  font-weight: 600; cursor: pointer; border: 1.5px solid transparent;
+  transition: all 0.15s;
+}
+.btn-hide  { background: #fefce8; color: #ca8a04; border-color: #fde047; }
+.btn-show  { background: #f0fdf4; color: #16a34a; border-color: #86efac; }
+.btn-edit  { background: #f0eeff; color: #5a4fff; border-color: #c4b5fd; }
+.btn-delete { background: #fff5f5; color: #dc2626; border-color: #fca5a5; }
+
+/* Modal */
+.hr-modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+  z-index: 999; display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+}
+.hr-modal {
+  background: white; border-radius: 16px; padding: 32px;
+  width: 100%; max-width: 520px; max-height: 90vh;
+  overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+.hr-modal h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 24px; }
+
+.hr-modal-form { display: flex; flex-direction: column; gap: 16px; }
+.hr-modal-field { display: flex; flex-direction: column; gap: 6px; }
+.hr-modal-field label { font-size: 0.82rem; font-weight: 600; color: #555; }
+.hr-modal-field input, .hr-modal-field select, .hr-modal-field textarea {
+  padding: 10px 14px; border-radius: 8px; border: 1.5px solid #e0e0e0;
+  font-size: 0.88rem; outline: none; transition: border-color 0.2s;
+  font-family: inherit;
+}
+.hr-modal-field input:focus, .hr-modal-field select:focus, .hr-modal-field textarea:focus {
+  border-color: #5a4fff;
+}
+.hr-modal-toggle { flex-direction: row; align-items: center; justify-content: space-between; }
+.hr-modal-toggle input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; }
+
+.hr-modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; }
+.hr-modal-cancel {
+  padding: 10px 20px; border-radius: 8px; border: 1.5px solid #e0e0e0;
+  background: white; font-size: 0.88rem; cursor: pointer; font-weight: 500;
+}
+.hr-modal-save {
+  padding: 10px 24px; border-radius: 8px; background: #5a4fff;
+  color: white; border: none; font-size: 0.88rem;
+  font-weight: 600; cursor: pointer; transition: background 0.2s;
+}
+.hr-modal-save:hover { background: #4338ca; }
+.hr-modal-save:disabled { opacity: 0.6; cursor: not-allowed; }

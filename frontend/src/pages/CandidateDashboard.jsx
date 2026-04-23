@@ -1,52 +1,19 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { getJobs } from "../services/api";
 import "../styles/CandidateDashboard.css";
-
-const jobs = [
-  {
-    id: 1,
-    title: "Frontend Developer",
-    department: "Engineering",
-    type: "Full-time",
-    location: "Remote",
-    description:
-      "Build modern, high-performance UIs using React, Tailwind, and Vite. Collaborate closely with design and backend teams to ship great products.",
-    tags: ["React", "TypeScript", "CSS"],
-  },
-  {
-    id: 2,
-    title: "Data Scientist",
-    department: "AI Research",
-    type: "Full-time",
-    location: "Hybrid",
-    description:
-      "Analyze large datasets, build predictive models, and contribute to the core intelligence behind SkillHire's evaluation systems.",
-    tags: ["Python", "ML", "SQL"],
-  },
-  {
-    id: 3,
-    title: "Product Designer",
-    department: "Design",
-    type: "Full-time",
-    location: "On-site",
-    description:
-      "Lead product design sprints from concept to handoff. Shape the visual and interaction language of our hiring platform.",
-    tags: ["Figma", "UX Research", "Prototyping"],
-  },
-  {
-    id: 4,
-    title: "Backend Engineer",
-    department: "Engineering",
-    type: "Contract",
-    location: "Remote",
-    description:
-      "Design and build scalable APIs and services in Python/Flask. Own reliability and performance of core interview infrastructure.",
-    tags: ["Python", "Flask", "PostgreSQL"],
-  },
-];
 
 export default function CandidateDashboard() {
   const navigate = useNavigate();
+  const [jobs, setJobs] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    getJobs()
+      .then((res) => setJobs(res.data.filter((j) => j.active)))
+      .catch(() => setJobs([]))
+      .finally(() => setLoading(false));
+  }, []);
 
   return (
     <div className="cd-page">
@@ -81,8 +48,19 @@ export default function CandidateDashboard() {
       <div className="cd-jobs-section">
         <div className="jobs-header">
           <h2>Open Positions</h2>
-          <span className="jobs-count">{jobs.length} roles</span>
+          <span className="jobs-count">
+            {loading ? "Loading…" : `${jobs.length} role${jobs.length !== 1 ? "s" : ""}`}
+          </span>
         </div>
+
+        {loading && (
+          <div className="jobs-loading">Loading open positions…</div>
+        )}
+
+        {!loading && jobs.length === 0 && (
+          <div className="jobs-empty">No open positions right now. Check back soon!</div>
+        )}
+
         <div className="jobs-grid">
           {jobs.map((job, i) => (
             <div
@@ -103,9 +81,11 @@ export default function CandidateDashboard() {
               <p className="job-desc">{job.description}</p>
               <div className="job-footer">
                 <div className="job-tags">
-                  {job.tags.map((t) => (
-                    <span key={t} className="tag">{t}</span>
-                  ))}
+                  {job.tags
+                    ? job.tags.split(",").map((t) => (
+                        <span key={t} className="tag">{t.trim()}</span>
+                      ))
+                    : null}
                 </div>
                 <button
                   className="btn-primary job-apply-btn"

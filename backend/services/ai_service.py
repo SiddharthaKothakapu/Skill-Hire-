@@ -1,27 +1,21 @@
+import requests
 import os
-from openai import OpenAI
 
-API_KEY = "rc_809c2652b0a9fb75080e091278514a7567042f544e07317c87152f9d5599862d"
+API_KEY = os.environ.get("FEATHERLESS_API_KEY", "your_key_here")
+URL = "https://api.featherless.ai/v1/chat/completions"
 
-def get_client():
-    return OpenAI(
-        api_key=API_KEY,
-        base_url="https://api.featherless.ai/v1",
-    )
-
-def ask_ai(prompt, system="You are an expert hiring assistant.", max_tokens=100):
+def ask_ai(prompt):
     try:
-        client = get_client()
-        response = client.chat.completions.create(
-            model="deepseek-ai/DeepSeek-V3-0324",
-            messages=[
-                {"role": "system", "content": system},
-                {"role": "user", "content": prompt},
-            ],
-            temperature=0.7,
-            max_tokens=max_tokens,
-        )
-        return response.choices[0].message.content.strip()
+        res = requests.post(URL, headers={
+            "Authorization": f"Bearer {API_KEY}",
+            "Content-Type": "application/json"
+        }, json={
+            "model": "deepseek-ai/DeepSeek-V3-0324",
+            "messages": [{"role": "user", "content": prompt}],
+            "temperature": 0.3,
+            "max_tokens": 300
+        })
+        return res.json()["choices"][0]["message"]["content"]
     except Exception as e:
         print(f"AI error: {e}")
         return '{"score":5,"remark":"fallback"}'

@@ -245,3 +245,5 @@
   .jobs-grid { grid-template-columns: 1fr; }
   .cd-hero-visual { display: none; }
 }
+.jobs-loading { text-align: center; padding: 40px; color: #aaa; font-size: 0.9rem; }
+.jobs-empty   { text-align: center; padding: 40px; color: #aaa; font-size: 0.9rem; }
